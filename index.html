@@ -1,0 +1,371 @@
+<title>Newham's Hidden Green Gap</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Minimal pitch deck: greyscale + one green accent. One idea per slide, big type, low clutter. */
+:root{
+  --bg:#e9ebe7; --paper:#ffffff; --panel2:#f3f5f1;
+  --ink:#131a15; --ink2:#59655c; --faint:#8b978d; --line:#e0e4df;
+  --accent:#2f9e44; --accent-ink:#1c6e31;
+  --land:#eef0ec; --park:#43a85a; --barrier:#c2c8c0;
+  --c-lo:#e6e9e4; --c-hi:#1a211c;        /* greyscale priority ramp (light theme) */
+  --shadow:0 1px 2px rgba(20,40,25,.05),0 10px 30px rgba(20,40,25,.07);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b100d; --paper:#131a16; --panel2:#0f1512;
+  --ink:#e9efe9; --ink2:#9fb0a4; --faint:#6b7c72; --line:#243029;
+  --accent:#54cf74; --accent-ink:#8fe6a4;
+  --land:#18211b; --park:#3aa355; --barrier:#38443b;
+  --c-lo:#1b231e; --c-hi:#eaf0ea;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.4);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0b100d; --paper:#131a16; --panel2:#0f1512;
+  --ink:#e9efe9; --ink2:#9fb0a4; --faint:#6b7c72; --line:#243029;
+  --accent:#54cf74; --accent-ink:#8fe6a4;
+  --land:#18211b; --park:#3aa355; --barrier:#38443b;
+  --c-lo:#1b231e; --c-hi:#eaf0ea;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 34px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;margin:0;text-wrap:balance;letter-spacing:-.015em;line-height:1.08}
+b,strong{font-weight:700}
+.accent{color:var(--accent-ink)}
+
+/* deck shell */
+.deck{height:100%;display:flex;flex-direction:column;max-width:1100px;margin:0 auto;
+  padding-left:max(18px,env(safe-area-inset-left,0px));
+  padding-right:max(18px,env(safe-area-inset-right,0px))}
+.bar{flex:none;display:flex;align-items:center;gap:12px;padding-block:14px 8px}
+.bar .brand{font-family:"Space Grotesk";font-weight:700;font-size:.9rem;letter-spacing:-.01em}
+.bar .brand .dot{color:var(--accent)}
+.bar .prog{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar .prog i{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .25s ease}
+.bar .count{font-size:.8rem;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.bar button.th{border:1px solid var(--line);background:var(--paper);color:var(--ink2);
+  border-radius:999px;width:34px;height:34px;font-size:.95rem;cursor:pointer}
+.bar button.th:hover{color:var(--ink);border-color:var(--accent)}
+
+.stagearea{flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;
+  gap:16px;padding:8px 2px 10px;overflow-y:auto}
+.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);font-weight:600}
+.slide h1{font-size:clamp(2rem,6.4vw,3.6rem);font-weight:700;max-width:16ch}
+.slide h2{font-size:clamp(1.5rem,4.6vw,2.5rem);font-weight:700;max-width:18ch}
+.lead{font-size:clamp(1.05rem,2.6vw,1.4rem);color:var(--ink2);max-width:34ch}
+.lead.wide{max-width:46ch}
+.big{font-family:"Space Grotesk";font-weight:700;font-size:clamp(3rem,13vw,6.5rem);line-height:.95;
+  letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.sup{font-size:clamp(1rem,2.4vw,1.3rem);color:var(--ink2);max-width:40ch}
+
+/* nav */
+.nav{flex:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px 16px}
+.nav .dots{display:flex;gap:7px;flex-wrap:wrap}
+.nav .dots button{width:9px;height:9px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0}
+.nav .dots button[aria-current="true"]{background:var(--accent);transform:scale(1.25)}
+.nav .side{display:flex;gap:8px}
+.btn{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:10px;
+  padding:9px 15px;font:inherit;font-weight:600;font-size:.9rem;cursor:pointer;display:inline-flex;gap:7px;align-items:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:disabled:hover{border-color:var(--line)}
+
+/* building blocks */
+.stat-row{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.arrow{font-family:"Space Grotesk";font-size:clamp(2rem,7vw,3.2rem);color:var(--faint)}
+.tag{display:inline-block;font-size:.78rem;padding:4px 11px;border-radius:999px;background:var(--panel2);
+  border:1px solid var(--line);color:var(--ink2)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:620px){.cols{grid-template-columns:1fr;gap:18px}}
+.lst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lst li{display:grid;grid-template-columns:22px 1fr;gap:12px;font-size:clamp(.95rem,2.3vw,1.1rem)}
+.lst li .m{color:var(--accent);font-weight:700;font-family:"Space Grotesk"}
+.lst li span{color:var(--ink2)}
+.colh{font-family:"Space Grotesk";font-weight:700;font-size:1.05rem;margin-bottom:12px}
+
+/* 7-stage strip */
+.flow{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+.stg{flex:0 0 150px;min-width:150px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:var(--panel2)}
+.stg .n{font-family:"Space Grotesk";font-weight:700;color:var(--ink2);font-size:.8rem}
+.stg .t{font-family:"Space Grotesk";font-weight:700;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;margin:3px 0 4px}
+.stg .d{font-size:.78rem;color:var(--ink2);line-height:1.35}
+.stg.hi{background:color-mix(in srgb,var(--accent) 14%,var(--paper));border-color:var(--accent)}
+.stg.hi .t,.stg.hi .n{color:var(--accent-ink)}
+
+/* map slide */
+.maprow{display:grid;grid-template-columns:1fr 230px;gap:18px;align-items:stretch;min-height:0;flex:1}
+@media(max-width:760px){.maprow{grid-template-columns:1fr}}
+.mapbox{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-height:260px}
+svg.map{display:block;width:100%;height:100%}
+.mapside{display:flex;flex-direction:column;gap:14px;justify-content:center}
+.seg{display:flex;background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:600;font-size:.84rem;
+  padding:9px 8px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.cap{font-size:.92rem;color:var(--ink2);line-height:1.5}
+.cap b{color:var(--ink)}
+.key{display:flex;flex-direction:column;gap:8px;font-size:.8rem;color:var(--ink2)}
+.key .r{display:flex;align-items:center;gap:9px}
+.key .sw{width:16px;height:12px;border-radius:3px;flex:none}
+.key .ramp{width:60px;height:12px;border-radius:3px;flex:none}
+.key .ring{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--accent);flex:none}
+
+.foot-note{font-size:.76rem;color:var(--faint);max-width:52ch}
+.kbd{font-size:.72rem;color:var(--faint)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="deck">
+  <div class="bar">
+    <div class="brand">Hidden Green Gap<span class="dot"> ●</span></div>
+    <div class="prog"><i id="prog"></i></div>
+    <div class="count" id="count">1 / 9</div>
+    <button class="th" id="themeBtn" aria-label="Toggle light or dark">◐</button>
+  </div>
+
+  <div class="stagearea" id="stage">
+    <!-- 1 TITLE -->
+    <section class="slide" data-s="title">
+      <div class="eyebrow">OS Data Sprint · Challenge 2 · Green Infrastructure</div>
+      <h1>Where should Newham fix green space <span class="accent">first</span>?</h1>
+      <p class="lead wide">A council can't invest everywhere. Location data points to where the need is greatest — and it isn't where the usual map says.</p>
+      <div class="kbd">Use → or the buttons to move through. 9 slides, about 3 minutes.</div>
+    </section>
+
+    <!-- 2 ASSUMPTION -->
+    <section class="slide" data-s="assume" hidden>
+      <div class="eyebrow">The assumption</div>
+      <h2>"Everyone here is a short walk from a park."</h2>
+      <p class="lead wide">It's how green-space access is usually measured: draw a circle around each park, count who falls inside. Simple — and quietly wrong.</p>
+    </section>
+
+    <!-- 3 METHOD -->
+    <section class="slide" data-s="method" hidden>
+      <div class="eyebrow">What we did differently</div>
+      <h2>We measured the walk people actually take.</h2>
+      <p class="lead wide">Not a straight line — the real route <b>around</b> railways, rivers and main roads. A park 300&nbsp;m away can be a 1&nbsp;km detour.</p>
+      <svg viewBox="0 0 520 150" width="100%" style="max-width:520px" role="img" aria-label="Straight line versus a detour around a barrier">
+        <circle cx="40" cy="110" r="8" fill="var(--ink)"/>
+        <text x="40" y="138" text-anchor="middle" font-size="13" fill="var(--ink2)" font-family="Inter">home</text>
+        <circle cx="460" cy="40" r="11" fill="var(--park)"/>
+        <text x="460" y="22" text-anchor="middle" font-size="13" fill="var(--ink2)" font-family="Inter">park</text>
+        <rect x="250" y="20" width="12" height="118" rx="3" fill="var(--barrier)"/>
+        <text x="256" y="150" text-anchor="middle" font-size="11" fill="var(--faint)" font-family="Inter">railway</text>
+        <line x1="48" y1="106" x2="450" y2="46" stroke="var(--faint)" stroke-width="2.5" stroke-dasharray="7 6"/>
+        <text x="235" y="74" font-size="12.5" fill="var(--faint)" font-family="Inter">straight line · 300 m</text>
+        <path d="M48 108 L210 108 Q244 108 244 74 L244 60 Q244 30 290 30 L452 42" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="300" y="112" font-size="13" fill="var(--accent-ink)" font-family="Inter" font-weight="600">real walk · 1,100 m</text>
+      </svg>
+    </section>
+
+    <!-- 4 MAP -->
+    <section class="slide" data-s="map" hidden>
+      <div class="eyebrow">Newham · every home, graded by its walk to green space</div>
+      <div class="maprow">
+        <div class="mapbox">
+          <svg class="map" id="svg" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Map of Newham green-space access"></svg>
+        </div>
+        <div class="mapside">
+          <div class="seg" role="group" aria-label="Access method">
+            <button id="segDn" aria-pressed="false">Straight line</button>
+            <button id="segDb" aria-pressed="true">Real walk</button>
+          </div>
+          <p class="cap" id="mapCap"></p>
+          <div class="key">
+            <div class="r"><span class="ramp" id="rampSw"></span><span>near → far from green space</span></div>
+            <div class="r"><span class="sw" style="background:var(--park)"></span><span>existing green space</span></div>
+            <div class="r"><span class="ring"></span><span>top-3 places to act</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 INSIGHT -->
+    <section class="slide" data-s="insight" hidden>
+      <div class="eyebrow">What location revealed</div>
+      <div class="stat-row">
+        <span class="big">16%</span>
+        <span class="arrow">→</span>
+        <span class="big accent">26%</span>
+      </div>
+      <p class="sup">of Newham homes are beyond a 5-minute walk of green space. The straight-line map says 16%. Measured the way people walk, it's <b class="accent">26%</b>.</p>
+      <h2 style="margin-top:6px">1 in 10 neighbourhoods flip from "served" to "cut off."</h2>
+    </section>
+
+    <!-- 6 WHERE -->
+    <section class="slide" data-s="where" hidden>
+      <div class="eyebrow">Where to act first</div>
+      <h2>The Beckton &amp; Gallions corridor.</h2>
+      <p class="lead wide">Boxed in by the A13, the DLR and the docks. Looks served on paper — up to 1 km from a park once you walk it.</p>
+      <ul class="lst">
+        <li><span class="m">1</span><span><b style="color:var(--ink)">Zone 1</b> — ~2,100 m real walk vs 650 m straight-line · 8 schools &amp; nurseries nearby</span></li>
+        <li><span class="m">2</span><span><b style="color:var(--ink)">Zone 2</b> — ~1,900 m real walk vs 420 m straight-line</span></li>
+        <li><span class="m">3</span><span><b style="color:var(--ink)">Zone 3</b> — ~1,800 m real walk vs 330 m straight-line</span></li>
+      </ul>
+    </section>
+
+    <!-- 7 HOW WE RAN IT -->
+    <section class="slide" data-s="stages" hidden>
+      <div class="eyebrow">How we ran it · the sprint's 7 stages</div>
+      <h2 style="font-size:clamp(1.3rem,3.6vw,1.9rem)">Kept small enough to finish.</h2>
+      <div class="flow" id="flow"></div>
+      <p class="foot-note">Stage 5 — the insight — is the point. Everything else is there to make it trustworthy.</p>
+    </section>
+
+    <!-- 8 LIMITS + NEXT -->
+    <section class="slide" data-s="limits" hidden>
+      <div class="cols">
+        <div>
+          <div class="eyebrow">Honest about it</div>
+          <div class="colh">What's uncertain</div>
+          <ul class="lst">
+            <li><span class="m">·</span><span>The detour is an estimate, not true walk-time routing.</span></li>
+            <li><span class="m">·</span><span>"Need" is coarse — no population or deprivation weighting yet.</span></li>
+            <li><span class="m">·</span><span>Open map data, not OS precision.</span></li>
+          </ul>
+        </div>
+        <div>
+          <div class="eyebrow">What next</div>
+          <div class="colh">To make it decision-grade</div>
+          <ul class="lst">
+            <li><span class="m">·</span><span>Swap in OS Multi-modal Routing for real walk-times.</span></li>
+            <li><span class="m">·</span><span>Weight by population &amp; deprivation.</span></li>
+            <li><span class="m">·</span><span>Add Terrain 5 for flood &amp; heat need; ground-truth Zone 1.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 CLOSE -->
+    <section class="slide" data-s="close" hidden>
+      <div class="eyebrow">The recommendation</div>
+      <h2>Start with the Beckton corridor — and measure access by the walk, not the crow flies.</h2>
+      <p class="lead wide">The same method runs across any borough, on OS data councils already hold.</p>
+      <div><span class="tag">Best Use of Location Data</span></div>
+    </section>
+  </div>
+
+  <div class="nav">
+    <div class="dots" id="dots"></div>
+    <div class="side">
+      <button class="btn" id="prev" aria-label="Previous slide">‹ Back</button>
+      <button class="btn primary" id="next" aria-label="Next slide">Next ›</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const slides=[...document.querySelectorAll('.slide')];
+const SVGNS='http://www.w3.org/2000/svg';
+const el=(n,a)=>{const e=document.createElementNS(SVGNS,n);for(const k in a)e.setAttribute(k,a[k]);return e;};
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* theme */
+const sysDark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+let theme=null;
+$('#themeBtn').onclick=()=>{const cur=theme||(sysDark()?'dark':'light');theme=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',theme);if(F.w)drawMap();styleRamp();};
+
+/* 7 stages */
+const STAGES=[['Problem','Where to invest first?'],['Assumptions','Everyone’s near a park?'],
+ ['Data','Parks, network, barriers, homes'],['Spatial enquiry','Walk around barriers vs straight line'],
+ ['Insight','16% → 26% cut off'],['Limitations','A proxy, coarse need'],['What next','OS routing + population']];
+$('#flow').innerHTML=STAGES.map(([t,d],i)=>`<div class="stg${i===4?' hi':''}"><div class="n">${i+1}</div><div class="t">${t}</div><div class="d">${d}</div></div>`).join('');
+
+/* dots */
+$('#dots').innerHTML=slides.map((_,i)=>`<button data-i="${i}" aria-label="Slide ${i+1}"></button>`).join('');
+$('#dots').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.i));
+
+/* deck nav */
+let idx=0;
+function go(i){
+  idx=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,n)=>s.hidden=(n!==idx));
+  $('#prog').style.width=((idx+1)/slides.length*100)+'%';
+  $('#count').textContent=`${idx+1} / ${slides.length}`;
+  $('#prev').disabled=idx===0;$('#next').disabled=idx===slides.length-1;
+  $('#dots').querySelectorAll('button').forEach((b,n)=>b.setAttribute('aria-current',n===idx?'true':'false'));
+  const name=slides[idx].dataset.s;
+  if(location.hash.slice(1)!==name)history.replaceState(null,'','#'+name);
+  if(name==='map'&&F.w)requestAnimationFrame(drawMap);
+}
+$('#next').onclick=()=>go(idx+1);$('#prev').onclick=()=>go(idx-1);
+addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(idx+1);}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(idx-1);}
+  else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+});
+// swipe
+let tx=null;
+$('#stage').addEventListener('touchstart',e=>tx=e.changedTouches[0].clientX,{passive:true});
+$('#stage').addEventListener('touchend',e=>{if(tx==null)return;const dx=e.changedTouches[0].clientX-tx;
+  if(Math.abs(dx)>55)go(idx+(dx<0?1:-1));tx=null;},{passive:true});
+
+/* ---------- map ---------- */
+const F={};
+const svg=$('#svg');
+let acc='db';
+const STD=400, CAP=1700;
+function ramp(t){const lo=cssv('--c-lo').match(/\w\w/g).map(h=>parseInt(h,16));
+  const hi=cssv('--c-hi').match(/\w\w/g).map(h=>parseInt(h,16));t=Math.max(0,Math.min(1,t));
+  return `rgb(${lo.map((x,i)=>Math.round(x+(hi[i]-x)*t)).join(',')})`;}
+function styleRamp(){$('#rampSw').style.background=`linear-gradient(90deg,${cssv('--c-lo')},${cssv('--c-hi')})`;}
+const PY=y=>F.h-y;
+const pr=ring=>ring.map((p,i)=>(i?'L':'M')+p[0]+' '+PY(p[1])).join('')+'Z';
+const prPoly=poly=>poly.map(rings=>rings.map(pr).join('')).join('');
+
+function drawMap(){
+  while(svg.firstChild)svg.removeChild(svg.firstChild);
+  const pad=250;
+  svg.setAttribute('viewBox',`${-pad} ${-pad} ${F.w+pad*2} ${F.h+pad*2}`);
+  svg.appendChild(el('path',{d:prPoly(F.boundary),fill:cssv('--land'),stroke:cssv('--line'),'stroke-width':18,'stroke-linejoin':'round'}));
+  const defs=el('defs',{});const cp=el('clipPath',{id:'bc'});cp.appendChild(el('path',{d:prPoly(F.boundary)}));
+  defs.appendChild(cp);svg.appendChild(defs);
+  const g=el('g',{'clip-path':'url(#bc)'});svg.appendChild(g);
+  const cell=F.cell;
+  F.grid.forEach(c=>{
+    if(!c.res)return;
+    const val=acc==='db'?c.db:c.dn;
+    let t=(val-STD)/(CAP-STD);if(val<=STD)t=0;
+    const r=el('rect',{x:c.x-cell/2,y:PY(c.y)-cell/2,width:cell,height:cell,fill:ramp(t),'fill-opacity':.92});
+    if(acc==='db'&&c.dn<=STD&&c.db>STD){r.setAttribute('stroke',cssv('--accent'));r.setAttribute('stroke-width',9);}
+    g.appendChild(r);
+  });
+  g.appendChild(el('path',{d:F.green.map(o=>prPoly(o.p)).join(''),fill:cssv('--park'),'fill-opacity':.9}));
+  const bl=F.barriers.map(b=>b.l.map((p,i)=>(i?'L':'M')+p[0]+' '+PY(p[1])).join('')).join('');
+  g.appendChild(el('path',{d:bl,fill:'none',stroke:cssv('--barrier'),'stroke-width':7,'stroke-linecap':'round','opacity':.7}));
+  F.zones.forEach(z=>{
+    g.appendChild(el('circle',{cx:z.x,cy:PY(z.y),r:170,fill:'none',stroke:cssv('--accent'),'stroke-width':13}));
+    const mk=el('circle',{cx:z.x,cy:PY(z.y),r:60,fill:cssv('--accent')});g.appendChild(mk);
+    const tt=el('text',{x:z.x,y:PY(z.y)+22,'text-anchor':'middle','font-size':68,'font-weight':700,
+      fill:'#fff','font-family':'Space Grotesk,sans-serif'});tt.textContent=z.n;g.appendChild(tt);
+  });
+  const s=F.stats;
+  $('#mapCap').innerHTML=acc==='db'
+    ? `<b>Real walk.</b> ${s.pct_beyond_barrier}% of homes are beyond a 5-min walk. Green-outlined cells look fine on the straight-line map but are cut off here.`
+    : `<b>Straight line.</b> The standard method: only ${s.pct_beyond_naive}% of homes look beyond a 5-min walk. Switch to <b>Real walk</b> to see what it misses.`;
+}
+function setAcc(a){acc=a;$('#segDb').setAttribute('aria-pressed',a==='db');$('#segDn').setAttribute('aria-pressed',a==='dn');drawMap();}
+$('#segDb').onclick=()=>setAcc('db');$('#segDn').onclick=()=>setAcc('dn');
+addEventListener('resize',()=>{if(F.w&&slides[idx].dataset.s==='map')drawMap();});
+
+/* boot */
+styleRamp();
+fetch('newham_bundle.json').then(r=>r.json()).then(d=>{Object.assign(F,d);
+  const start=slides.findIndex(s=>s.dataset.s===location.hash.slice(1));
+  go(start>=0?start:0);
+}).catch(e=>{go(0);$('#mapCap').textContent='Map data unavailable.';});
+addEventListener('hashchange',()=>{const n=slides.findIndex(s=>s.dataset.s===location.hash.slice(1));if(n>=0&&n!==idx)go(n);});
+</script>
