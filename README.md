@@ -1,21 +1,21 @@
 # Newham's Hidden Green Gap
 
 **A map that finds the neighbourhoods cut off from parks by railways, rivers and
-main roads — the ones straight-line maps miss — so a council knows where to add
+main roads, the ones straight-line maps miss, so a council knows where to add
 green space first.**
 
 Built for the [Geovation](https://geovation.uk/) / Ordnance Survey data sprint,
 Challenge 2 (Green Infrastructure). Study area: the London Borough of Newham.
 
 👉 **[Open the interactive deck](https://ahmedt987456321.github.io/newham-green-gap/)**
-*(link works once GitHub Pages is enabled — see below)*
+*(link works once GitHub Pages is enabled, see below)*
 
 ---
 
 ## The insight
 
 Green-space access is normally measured in straight lines: draw a circle around
-each park and count who falls inside. But people don't walk in straight lines —
+each park and count who falls inside. But people don't walk in straight lines,
 they walk **around** railways, rivers and dual carriageways.
 
 Measured by the real walking route instead of the crow flies:
@@ -45,15 +45,15 @@ scripts/
 
 ## How it works
 
-1. **Data** — accessible green space, the walking network and its barriers
+1. **Data**: accessible green space, the walking network and its barriers
    (rail, river, A-road), residential areas, and schools & care homes.
-2. **Projection** — everything is projected to British National Grid
+2. **Projection**: everything is projected to British National Grid
    (EPSG:27700) so distances are in real metres.
-3. **Access** — for each 200 m cell, the walking distance to the nearest
+3. **Access**: for each 200 m cell, the walking distance to the nearest
    accessible green space, **with a penalty added for each major barrier the
    route must cross** (a routing proxy). This is compared to the naïve
    straight-line distance.
-4. **Priority** — access gap × local need (residential + nearby vulnerable
+4. **Priority**: access gap × local need (residential + nearby vulnerable
    sites). The top cells are clustered into three priority zones.
 
 ## Reproduce it
